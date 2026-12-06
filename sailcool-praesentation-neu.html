@@ -1420,7 +1420,7 @@ Nur bei Nachfragen zeigen.
                     <text class="lg" x="${X1 + 10}" y="${py(S.pv[N]) + 6 + (mode === 'day' ? 0 : 24)}" fill="#ff8a65">ohne Wind</text>`;
                 document.getElementById('dnHead').innerHTML = mode === 'day'
                     ? 'Batterieladung über 24 Stunden'
-                    : 'Deckung des Kühlbedarfs übers Jahr';
+                    : 'Kühlbedarf übers Jahr gedeckt';
             }
             build();
             const timeEl = document.getElementById('dnTime'), ico = document.getElementById('dnIco');
