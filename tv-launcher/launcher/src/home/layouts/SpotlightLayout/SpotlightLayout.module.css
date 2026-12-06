@@ -1,0 +1,42 @@
+.home {
+  --spotlight-card-width: 300px;
+  --spotlight-card-height: 220px;
+  --spotlight-peek: 110px;
+  --home-card-radius: 18px;
+  --home-section-heading-margin: 0 0 14px 9px;
+
+  position: relative;
+
+  [data-home-content] {
+    padding-top: 0;
+  }
+
+  [data-app-grid][data-page="home"] {
+    --app-column-gap: 28px;
+    --app-card-size: var(--spotlight-card-width);
+
+    margin: 0;
+
+    & > [data-id] {
+      height: var(--spotlight-card-height);
+    }
+
+    /* The TV's own app logo fills the wide tile, as in the reference video. */
+    & > [data-id] img {
+      object-fit: cover;
+    }
+  }
+}
+
+.rail {
+  position: relative;
+  z-index: 1;
+  padding: 0 16px 28px;
+
+  &:first-child {
+    min-height: calc(100% - var(--spotlight-peek));
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+}
