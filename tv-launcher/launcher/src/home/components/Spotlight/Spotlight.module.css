@@ -1,0 +1,209 @@
+/* Spotlight: greeting and clock on the left, pill buttons on the right,
+   the focused app's name above a row of wide app tiles, and a glow tinted by that app. */
+
+.glow {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #07070b;
+}
+
+/* The brand colour shows through a soft radial mask. Only the colour changes on focus,
+   so the TV repaints this layer once instead of animating a blur or gradient. */
+.glowColour {
+  position: absolute;
+  top: -10%;
+  left: -12%;
+  width: 90%;
+  height: 120%;
+  opacity: 0.6;
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cdefs%3E%3CradialGradient id='r'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='1'/%3E%3Cstop offset='0.45' stop-color='%23fff' stop-opacity='0.45'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='100' height='100' fill='url(%23r)'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cdefs%3E%3CradialGradient id='r'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='1'/%3E%3Cstop offset='0.45' stop-color='%23fff' stop-opacity='0.45'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='100' height='100' fill='url(%23r)'/%3E%3C/svg%3E");
+  mask-size: 100% 100%;
+}
+
+.glowShade {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2307070b' stop-opacity='0.15'/%3E%3Cstop offset='0.7' stop-color='%2307070b' stop-opacity='0.35'/%3E%3Cstop offset='1' stop-color='%2307070b' stop-opacity='0.9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='16' height='9' fill='url(%23g)'/%3E%3C/svg%3E")
+    0 0 / 100% 100% no-repeat;
+}
+
+.header {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex: 0 0 auto;
+  padding: 52px 80px 0;
+  color: #fff;
+}
+
+.welcome {
+  display: flex;
+  flex-direction: column;
+}
+
+.greeting {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.clockRow {
+  display: flex;
+  align-items: baseline;
+  margin-top: 6px;
+}
+
+.time {
+  font-size: 76px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.date {
+  margin-left: 28px;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  margin-top: 8px;
+
+  & > * + * {
+    margin-left: 18px;
+  }
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  height: 60px;
+  padding: 0 28px;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 22px;
+  font-weight: 600;
+  color: #fff;
+  transition:
+    transform var(--motion-duration-focus, 150ms) ease-out,
+    background-color var(--motion-duration-focus, 150ms) ease-out;
+
+  &[data-focused="true"] {
+    background: #fff;
+    border-color: #fff;
+    color: #111;
+    transform: scale(1.06);
+  }
+
+  &[aria-pressed="true"]:not([data-focused="true"]) {
+    border-color: rgba(255, 255, 255, 0.6);
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.pillIcon {
+  width: 24px;
+  height: 24px;
+  margin-right: 12px;
+}
+
+.round {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  transition: transform var(--motion-duration-focus, 150ms) ease-out;
+
+  &[data-focused="true"] {
+    background: #fff;
+    border-color: #fff;
+    color: #111;
+    transform: scale(1.08);
+  }
+
+  & svg {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+}
+
+.title {
+  margin: 0 0 30px 8px;
+  font-size: 64px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+}
+
+.allApps {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: var(--spotlight-card-width, 300px);
+  height: var(--spotlight-card-height, 170px);
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--home-card-radius, 18px);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  transition: transform var(--motion-duration-focus, 150ms) ease-out;
+
+  &[data-focused="true"] {
+    background: #fff;
+    color: #111;
+    transform: scale(1.06);
+    z-index: 2;
+  }
+}
+
+.allAppsIcon {
+  width: 44px;
+  height: 44px;
+}
+
+.allAppsLabel {
+  margin-top: 12px;
+  font-size: 22px;
+  font-weight: 600;
+}
